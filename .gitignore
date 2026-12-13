@@ -1,0 +1,13 @@
+@"
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+cache/
+**/cache/
+*.pyc
+.env
+.vscode/
+"@ | Set-Content .gitignoredata/*.osm.pbf
+western-zone-261113.osm.pbf
+western-zone-261113.osm.pbf

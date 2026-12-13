@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadRoute GIS | Panvel</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">RR</div>
+            <div>
+                <h1>RoadRoute GIS</h1>
+                <p>Road Network & Route Planning System</p>
+            </div>
+        </div>
+        <div class="location-tag">PANVEL, MAHARASHTRA</div>
+    </header>
+
+    <main class="dashboard">
+        <section class="sidebar">
+            <div class="section-heading">
+                <span class="eyebrow">GIS DASHBOARD</span>
+                <h2>Route Planner</h2>
+                <p>Select two points on the map to calculate a route.</p>
+            </div>
+
+            <div class="selection-card">
+                <div class="selection-item">
+                    <span class="point-icon start-icon"></span>
+                    <div>
+                        <small>START LOCATION</small>
+                        <strong id="startLocation">Not selected</strong>
+                    </div>
+                </div>
+
+                <div class="selection-line"></div>
+
+                <div class="selection-item">
+                    <span class="point-icon end-icon"></span>
+                    <div>
+                        <small>DESTINATION</small>
+                        <strong id="endLocation">Not selected</strong>
+                    </div>
+                </div>
+            </div>
+
+            <button id="routeButton" class="primary-button">
+                Find Shortest Route
+            </button>
+            <button id="compareButton" class="secondary-button">
+    Compare Alternative Routes
+</button>
+
+            <button id="resetButton" class="secondary-button">
+                Reset Selection
+            </button>
+
+            <div id="message" class="message">
+                Click anywhere on the road map to select your starting point.
+            </div>
+
+            <div class="route-result" id="routeResult">
+                <span class="eyebrow">ROUTE RESULT</span>
+                <div class="distance-value" id="distance">-- km</div>
+                <p>Calculated road distance</p>
+                <div class="result-detail">
+                    <span>Road network nodes</span>
+                    <strong id="routeNodes">--</strong>
+                </div>
+                <div id="alternatives"></div>
+            </div>
+
+            <div class="stats-section">
+                <span class="eyebrow">NETWORK OVERVIEW</span>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <strong id="statNodes">--</strong>
+                        <span>Nodes</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="statEdges">--</strong>
+                        <span>Edges</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="statComponents">--</strong>
+                        <span>Components</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="statRoads">--</strong>
+                        <span>Road features</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-instructions">
+                <strong>How to use</strong>
+                <p>1. Click the map to select the start point.</p>
+                <p>2. Click again to select the destination.</p>
+                <p>3. Click Find Shortest Route.</p>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="map-heading">
+                <div>
+                    <h2>Panvel Road Network</h2>
+                    <p>Interactive road map and route visualization</p>
+                </div>
+                <span class="map-status">
+                    <span class="status-dot"></span>
+                    Map interface
+                </span>
+            </div>
+
+<div class="location-search">
+    <input
+        type="text"
+        id="locationSearch"
+        placeholder="Search a road or place in Panvel..."
+    >
+    <button id="searchButton">Search</button>
+    <div id="searchResults"></div>
+</div>
+
+            <div id="map"></div>
+
+            <div class="map-legend">
+<span><i class="legend-motorway"></i> Motorway / Trunk</span>
+<span><i class="legend-primary"></i> Primary roads</span>
+<span><i class="legend-secondary"></i> Secondary roads</span>
+<span><i class="legend-residential"></i> Residential roads</span>
+<span><i class="legend-start"></i> Start</span>
+<span><i class="legend-end"></i> Destination</span>
+<span><i class="legend-route"></i> Route</span></div>
+        </section>
+    </main>
+
+    <footer>
+        RoadRoute GIS · Panvel Town · Built with Flask, NetworkX and Leaflet
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
